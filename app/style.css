@@ -1,0 +1,191 @@
+[hidden] { display: none !important; }
+:root {
+  --bg: #f4f6f8;
+  --ink: #202124;
+  --sub: #5f6368;
+  --line: #dadce0;
+  --blue: #1565c0;
+  --green: #1e8e3e;
+  --orange: #f57c00;
+  --purple: #7b1fa2;
+  --red: #b3261e;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; overscroll-behavior: none; }
+#app { display: flex; flex-direction: column; height: 100dvh; position: relative; }
+#statusbar { padding: calc(var(--safe-t) + 6px) 12px 6px; background: #fff; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+#st-main { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+#st-sub { display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; color: var(--sub); }
+.dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.dot.idle { background: #9aa0a6; }
+.dot.rec { background: var(--red); animation: pulse 1.2s infinite; }
+.dot.pause { background: var(--orange); }
+@keyframes pulse { 50% { opacity: .35; } }
+#st-mode { font-weight: 500; font-size: 13px; padding: 2px 8px; border-radius: 10px; background: #e8f0fe; color: var(--blue); }
+#st-mode:empty { display: none; }
+#warnings .w { padding: 8px 12px; font-size: 13px; line-height: 1.4; }
+#warnings .w.error { background: #fce8e6; color: var(--red); font-weight: 700; }
+#warnings .w.warn { background: #fef7e0; color: #8a5a00; }
+#warnings .w.info { background: #e8f0fe; color: #174ea6; }
+#mapwrap { position: relative; flex: 1; min-height: 0; }
+#map { width: 100%; height: 100%; display: block; touch-action: none; }
+#rightbtns { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.round { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.round.on { background: #e8f0fe; border-color: var(--blue); }
+#layerbar { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 72px); background: rgba(255,255,255,.94); border-radius: 12px; padding: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+#layerbar .segs { display: flex; gap: 2px; }
+#layerbar .seg { font-size: 14px; padding: 7px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); }
+#layerbar .seg.on { background: var(--blue); color: #fff; font-weight: 700; }
+#layerbar .oldrow { display: flex; align-items: center; gap: 8px; padding: 6px 6px 2px; }
+#layerbar .oldrow .yr { font-weight: 800; font-size: 16px; min-width: 42px; color: var(--blue); }
+#layerbar .oldrow input[type=range] { flex: 1; min-width: 150px; height: 28px; accent-color: var(--blue); }
+#zoombtns { position: absolute; right: 10px; bottom: 74px; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+#zoombtns button { width: 46px; height: 46px; border: 0; background: #fff; font-size: 26px; line-height: 1; color: var(--ink); }
+#zoombtns button + button { border-top: 1px solid var(--line); }
+#zoombtns button:active, .round:active { background: #e8eaed; }
+#pinbar { position: absolute; right: 10px; bottom: 14px; display: flex; gap: 8px; align-items: center; z-index: 3; }
+#pinbar .pin-go { font-size: 17px; font-weight: 800; padding: 13px 18px; border: 0; border-radius: 26px; background: #d93025; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+#pinbar .pin-x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+#credit { position: absolute; left: 6px; bottom: 4px; font-size: 10px; color: #5f6368; background: rgba(255,255,255,.7); padding: 0 4px; border-radius: 3px; }
+#toast { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); background: rgba(32,33,36,.92); color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 14px; max-width: 90%; text-align: center; }
+/* 長押しで文字が青く選ばれる(コピーの選択)のを止める。入力欄だけは選べる(本人 12/3) */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+/* 計画の帯(計画があって、ナビをしていないとき) */
+#guide.planbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #fff; border-top: 2px solid var(--purple); }
+#guide .pbtxt { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 12px; color: var(--sub); }
+#guide .pbtxt b { font-size: 16px; color: var(--purple); }
+#guide .pbgo { border: 0; border-radius: 22px; background: var(--purple); color: #fff; font-size: 16px; font-weight: 800; padding: 11px 16px; }
+#guide .pbsee { border: 1px solid var(--purple); border-radius: 22px; background: #fff; color: var(--purple); font-size: 14px; font-weight: 700; padding: 10px 12px; }
+#guide .pbx { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #e8eaed; font-size: 16px; }
+/* ナビ中の下の帯(残り時間・距離・終わる時刻・見え方・声・終了) */
+#guide.navbar { display: flex; align-items: center; gap: 8px; padding: 10px 10px calc(10px + var(--safe-b)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -2px 10px rgba(0,0,0,.12); }
+#guide .nbinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; color: var(--sub); }
+#guide .nbinfo b { font-size: 22px; color: #188038; line-height: 1.1; }
+#guide .nbroad { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#guide .nbbtn { border: 1px solid var(--line); border-radius: 20px; background: #fff; font-size: 14px; font-weight: 700; padding: 10px 10px; color: var(--ink); }
+#guide .nbend { border: 0; border-radius: 22px; background: var(--red); color: #fff; font-size: 16px; font-weight: 800; padding: 11px 16px; }
+/* ナビ中の上の案内(次に曲がる所)。Google マップのように地図の上に大きく */
+#navtop { position: absolute; left: 8px; right: 8px; top: calc(var(--safe-t) + 8px); z-index: 4; }
+#navtop .ntop { display: flex; align-items: center; gap: 12px; background: #0b5e3a; color: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 3px 12px rgba(0,0,0,.35); }
+#navtop.off .ntop { background: #b3261e; }
+#navtop .nar { width: 66px; height: 66px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900; }
+#navtop .nar svg { width: 62px; height: 62px; transition: transform .3s; }
+#navtop .nar .uturn { font-size: 58px; line-height: 1; font-weight: 800; }
+#navtop .ntx { min-width: 0; }
+#navtop .nd { font-size: 34px; font-weight: 900; line-height: 1.05; }
+#navtop .nm { font-size: 20px; font-weight: 800; line-height: 1.25; }
+#navtop .nh { font-size: 14px; opacity: .9; margin-top: 2px; }
+#navtop .nthen { display: inline-block; margin: 6px 0 0 8px; padding: 5px 12px; border-radius: 10px; background: #08452a; color: #fff; font-size: 15px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+/* ナビ中は、ナビに要らないものを隠して地図を広く使う */
+#app.navmode #statusbar, #app.navmode #warnings, #app.navmode #controls, #app.navmode #tabs, #app.navmode #layerbar,
+#app.navmode #btn-fit, #app.navmode #btn-pin, #app.navmode #btn-measure, #app.navmode #pinbar { display: none !important; }
+#app.navmode #rightbtns { top: auto; bottom: 120px; }
+#app.navmode #zoombtns { bottom: 14px; }
+#app.navmode #mapwrap { padding-top: 0; }
+/* 計画の流れ(範囲を決める・案・確認・直す)の帯。地図は見えたまま */
+#app.flowing #controls, #app.flowing #pinbar { display: none !important; }
+#flow { background: #fff; border-top: 2px solid var(--purple); padding: 10px 12px 12px; max-height: 52%; overflow: auto; box-shadow: 0 -2px 10px rgba(0,0,0,.12); }
+#flow .fhead { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+#flow .fhead b { font-size: 18px; }
+#flow .fhead .muted { flex: 1; }
+#flow .fx { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #e8eaed; font-size: 15px; flex: none; }
+#flow .flabel { font-size: 13px; color: var(--sub); font-weight: 700; margin: 10px 0 6px; }
+#flow .fseg { display: flex; gap: 4px; margin: 8px 0; background: #f1f3f4; border-radius: 12px; padding: 3px; }
+#flow .fseg button { flex: 1; border: 0; background: transparent; border-radius: 10px; padding: 9px 4px; font-size: 14px; color: var(--ink); }
+#flow .fseg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); font-weight: 800; color: var(--purple); }
+#flow .frow { display: flex; gap: 8px; margin-top: 8px; }
+#flow .frow .btn { flex: 1; min-height: 46px; }
+#flow .btn.wide { width: 100%; min-height: 50px; font-size: 16px; margin-top: 4px; }
+#flow .btn.go { background: #188038; border-color: #188038; color: #fff; font-weight: 800; font-size: 18px; min-height: 56px; }
+#flow .flink { border: 0; background: none; color: var(--blue); font-size: 13px; padding: 10px 0 2px; text-decoration: underline; }
+#flow .flink.in { padding: 0 4px; }
+#flow .fbig { font-size: 26px; font-weight: 900; color: #188038; }
+#flow .fbig span { font-size: 14px; font-weight: 500; color: var(--sub); margin-left: 6px; }
+#flow .fstats { font-size: 14px; margin: 4px 0 6px; line-height: 1.5; }
+#flow .pcards { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
+#flow .pcard { display: flex; align-items: center; gap: 10px; text-align: left; border: 2px solid var(--line); border-radius: 14px; background: #fff; padding: 8px 10px; color: var(--ink); }
+#flow .pcard.on { border-color: var(--c); background: #f8f9fa; box-shadow: 0 0 0 2px var(--c) inset; }
+#flow .pnum { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--c); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+#flow .pbody { display: flex; flex-direction: column; font-size: 13px; color: var(--sub); }
+#flow .pbody b { font-size: 16px; color: var(--ink); }
+/* 計算中(地図の上の真ん中。何秒たったか・やめる) */
+#busy { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 8; background: rgba(255,255,255,.97); border-radius: 18px; padding: 18px 22px; box-shadow: 0 4px 20px rgba(0,0,0,.3); text-align: center; min-width: 230px; }
+#busy .spin { width: 38px; height: 38px; margin: 0 auto 10px; border-radius: 50%; border: 4px solid #e8eaed; border-top-color: var(--purple); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#busy .bmsg { font-size: 17px; font-weight: 800; }
+#busy .bsub { font-size: 14px; color: var(--sub); margin: 4px 0 10px; }
+/* 「地図の真ん中」の印 */
+#crosshair { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; transform: translate(-50%, -50%); pointer-events: none; z-index: 3; }
+#crosshair::before, #crosshair::after { content: ''; position: absolute; background: var(--purple); box-shadow: 0 0 0 2px #fff; border-radius: 2px; }
+#crosshair::before { left: 15px; top: 0; width: 4px; height: 34px; }
+#crosshair::after { top: 15px; left: 0; height: 4px; width: 34px; }
+label.chk { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 15px; }
+label.chk input { width: 22px; height: 22px; flex: none; }
+/* 斜め後ろから見る(ナビの「進む向き」)。地図を大きく描いて奥へ傾ける。現在地は画面の下寄り */
+#mapwrap { overflow: hidden; }
+#mapwrap.tilt { perspective: 700px; perspective-origin: 50% 70%; }
+#mapwrap.tilt #map { position: absolute; width: 260%; height: 280%; left: -80%; top: -70%; transform: rotateX(42deg); transform-origin: 50% 50%; }
+#controls { display: flex; gap: 8px; padding: 8px 10px; background: #fff; border-top: 1px solid var(--line); }
+#controls button { flex: 1; min-height: 60px; font-size: 18px; font-weight: 700; border-radius: 14px; border: 0; color: #fff; background: var(--blue); }
+#controls button.green { background: var(--green); }
+#controls button.red { background: var(--red); }
+#controls button.orange { background: var(--orange); }
+#controls button.gray { background: #5f6368; }
+#controls button.light { background: #e8eaed; color: var(--ink); }
+#tabs { display: flex; background: #fff; border-top: 1px solid var(--line); padding-bottom: var(--safe-b); }
+#tabs button { flex: 1; padding: 12px 0; font-size: 15px; border: 0; background: none; color: var(--ink); }
+#tabs button span { background: var(--orange); color: #fff; border-radius: 9px; font-size: 11px; padding: 1px 6px; margin-left: 4px; }
+#tabs button span:empty { display: none; }
+#sheet, #panel { position: absolute; left: 0; right: 0; background: #fff; box-shadow: 0 -2px 12px rgba(0,0,0,.25); overflow: auto; }
+#sheet { bottom: 0; max-height: 62%; border-radius: 16px 16px 0 0; padding: 14px 14px calc(14px + var(--safe-b)); z-index: 5; }
+#panel { top: 0; bottom: 0; z-index: 6; padding: calc(var(--safe-t) + 8px) 14px calc(80px + var(--safe-b)); border-radius: 0; animation: slidein .16s ease-out; }
+#sheet { animation: sheetin .16s ease-out; }
+@keyframes slidein { from { transform: translateY(14px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes sheetin { from { transform: translateY(30px); } to { transform: none; } }
+#panel.quick { padding-bottom: calc(96px + var(--safe-b)); }
+.qphotos { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; }
+.qphotos img, .qphotos .ph { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; background: #e8eaed; display: flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+.qadd { flex: none; width: 92px; height: 92px; border-radius: 10px; border: 2px dashed #bdc1c6; background: #fff; font-size: 14px; }
+.qlabel { font-size: 13px; color: var(--sub); margin: 12px 0 6px; font-weight: 700; }
+.qgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.qgrid.five { grid-template-columns: repeat(5, 1fr); }
+.qbtn { min-height: 56px; font-size: 16px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.qbtn b { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--c, #5f6368); color: #fff; align-items: center; justify-content: center; font-size: 15px; }
+.qbtn.on { border-color: var(--c, var(--blue)); background: #e8f0fe; font-weight: 800; }
+.qchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.qchip { font-size: 14px; padding: 9px 12px; border-radius: 18px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.qchip.on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+.qfoot { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 10px 14px calc(10px + var(--safe-b)); background: #fff; border-top: 1px solid var(--line); z-index: 7; }
+.qfoot .btn { flex: 1; min-height: 56px; font-size: 17px; }
+.qfoot .btn.big { flex: 2; }
+#panel h2 { font-size: 20px; margin: 4px 0 10px; }
+#panel .close, #sheet .close { position: absolute; right: 10px; top: calc(var(--safe-t) + 6px); font-size: 15px; border: 0; background: #e8eaed; border-radius: 16px; padding: 8px 14px; }
+#sheet .close { top: 8px; }
+#modal { position: absolute; inset: 0; background: rgba(0,0,0,.45); z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; }
+#modal .box { background: #fff; border-radius: 16px; padding: 16px; width: 100%; max-width: 440px; max-height: 88%; overflow: auto; }
+#modal h3 { margin: 0 0 8px; font-size: 18px; }
+.row { display: flex; gap: 8px; margin: 8px 0; align-items: center; flex-wrap: wrap; }
+.row > label { min-width: 84px; font-size: 13px; color: var(--sub); }
+input[type=text], input[type=number], input[type=url], input[type=password], select, textarea { flex: 1; min-width: 0; font-size: 16px; padding: 10px; border: 1px solid #bdc1c6; border-radius: 10px; background: #fff; }
+textarea { min-height: 70px; }
+button.btn { font-size: 15px; padding: 11px 14px; border-radius: 12px; border: 1px solid #bdc1c6; background: #fff; color: var(--ink); }
+button.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
+button.btn.danger { color: var(--red); border-color: var(--red); }
+button.btn.sm { font-size: 13px; padding: 7px 10px; }
+.list .item { padding: 10px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 9px; margin-right: 4px; background: #e8eaed; }
+.tag.o { background: #fff0d9; color: #8a5a00; }
+.tag.g { background: #e6f4ea; color: #137333; }
+.tag.r { background: #fce8e6; color: var(--red); }
+.muted { color: var(--sub); font-size: 12px; }
+.kv { display: grid; grid-template-columns: 96px 1fr; gap: 4px 8px; font-size: 14px; margin: 8px 0; }
+.kv b { color: var(--sub); font-weight: 500; }
+/* iPhone で Apple の衛星写真を地図の下に敷いているとき:画面を透明にして下の地図を見せる(ほかの部分は端末側が同じ地の色を敷く)。
+   Apple のロゴと「法的情報」が左下・右下に出るので、出典の表示は少し上へ */
+html.nsat, html.nsat body { background: transparent; }
+html.nsat #credit { bottom: 30px; }
+/* 地図の下の端の帯(24px)は Apple のロゴ・「法的情報」のために端末側へ通すので、押すものを置かない */
+html.nsat #pinbar { bottom: 32px; }
